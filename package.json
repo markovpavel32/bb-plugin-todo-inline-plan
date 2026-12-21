@@ -1,0 +1,61 @@
+{
+  "name": "bb-plugin-todo-inline-plan",
+  "version": "0.1.0",
+  "description": "A live, collapsible to-do plan at the end of the thread, open by default.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Pavel Markov (https://github.com/markovpavel32)",
+  "homepage": "https://github.com/markovpavel32/bb-plugin-todo-inline-plan#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/markovpavel32/bb-plugin-todo-inline-plan.git"
+  },
+  "keywords": [
+    "bb-plugin",
+    "todo-list",
+    "task-plan",
+    "checklist",
+    "timeline",
+    "composer",
+    "productivity"
+  ],
+  "engines": {
+    "bb": ">=0.50",
+    "bbPluginSdk": ">=0.6.157"
+  },
+  "bb": {
+    "name": "Todo Inline Plan",
+    "description": "Shows a thread's active to-do plan as a collapsible card at the end of the timeline, and removes it once every task is done.",
+    "branding": {
+      "icon": "ListTodo"
+    },
+    "server": "./server.ts",
+    "app": "./app.tsx",
+    "skills": []
+  },
+  "dependencies": {
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.157",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.0",
+    "react-dom": "^19.0.0"
+  },
+  "bbMarketplace": {
+    "category": "thread-content",
+    "secondaryCategories": [
+      "tasks-and-workflows"
+    ],
+    "screenshots": [
+      "./screenshots/plan-card.png"
+    ]
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "build": "bb plugin build"
+  }
+}

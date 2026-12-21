@@ -1,0 +1,154 @@
+/*
+ * The plan card at the end of a thread's timeline. It is portalled outside the
+ * message list items, into a node marked [data-todo-inline-plan-mount], so
+ * every rule is scoped to that mount and none of the classes leak into bb or
+ * into another plugin.
+ */
+
+[data-todo-inline-plan-mount] .tip-inline-plan {
+  margin: 0.75rem 0 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  overflow: hidden;
+}
+
+[data-todo-inline-plan-mount] .tip-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.45rem 0.65rem;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+[data-todo-inline-plan-mount] .tip-header:hover {
+  background: var(--state-hover, color-mix(in oklab, var(--foreground) 5%, transparent));
+}
+
+[data-todo-inline-plan-mount] .tip-header:focus-visible {
+  outline: 2px solid var(--ring, var(--foreground));
+  outline-offset: -2px;
+}
+
+[data-todo-inline-plan-mount] .tip-header .tip-icon {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+[data-todo-inline-plan-mount] .tip-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-todo-inline-plan-mount] .tip-current {
+  min-width: 0;
+  color: var(--muted-foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-todo-inline-plan-mount] .tip-chevron {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  color: var(--muted-foreground);
+  transition: transform 140ms ease;
+}
+
+[data-todo-inline-plan-mount] .tip-chevron-open {
+  transform: rotate(180deg);
+}
+
+[data-todo-inline-plan-mount] .tip-list {
+  margin: 0;
+  padding: 0.45rem 0.65rem;
+  border-top: 1px solid var(--border);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+[data-todo-inline-plan-mount] .tip-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--muted-foreground);
+}
+
+[data-todo-inline-plan-mount] .tip-row-active {
+  color: var(--foreground);
+}
+
+[data-todo-inline-plan-mount] .tip-row-done .tip-row-title {
+  text-decoration: line-through;
+  opacity: 0.72;
+}
+
+[data-todo-inline-plan-mount] .tip-row-text {
+  min-width: 0;
+  flex: 1;
+}
+
+[data-todo-inline-plan-mount] .tip-row-title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-todo-inline-plan-mount] .tip-row-sub {
+  display: block;
+  margin-top: 1px;
+  font-size: 11px;
+  color: var(--muted-foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-todo-inline-plan-mount] .tip-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+[data-todo-inline-plan-mount] .tip-spin {
+  animation: tip-spin 0.9s linear infinite;
+}
+
+@keyframes tip-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-todo-inline-plan-mount] .tip-spin {
+    animation: none;
+  }
+
+  [data-todo-inline-plan-mount] .tip-chevron {
+    transition: none;
+  }
+}
