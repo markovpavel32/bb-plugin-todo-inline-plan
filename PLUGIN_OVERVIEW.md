@@ -1,17 +1,11 @@
-## What you get
+## Follow the current task
 
-- A **Plan** card below a thread's last message. Its header shows progress (`N/M complete`) and the task currently in progress; the list keeps in-progress work first, then pending, then completed items.
-- The card starts expanded when a new plan begins. Click the header to collapse or expand it; the choice is remembered for that plan.
-- Completed tasks are struck through, and the active task shows its `activeForm` line while it runs.
-- The card disappears as soon as no unfinished tasks remain, without a reload.
-- Old `::todo-inline-plan{...}` markers from earlier transcripts are hidden.
+The plan opens below the latest message. Its header shows the current task and how many items are complete. Active work comes first, followed by pending tasks and crossed-out completed items.
 
-## How it works
+Select the header to collapse the list. BB remembers that choice for the current plan. A new plan starts expanded. The card disappears when no unfinished tasks remain.
 
-The plugin reads completed `todo` tool calls from the thread's event history and replays `create`, `update`, `delete`, and `clear` actions to rebuild the live plan. It watches thread events and refreshes the card as new calls arrive. The card is mounted after the timeline list, outside message bubbles, and only the active plan is shown.
+## When the card appears
 
-The plugin runs locally. It makes no network requests, uses no external service or account, and sends no extra requests to the model. Existing tool-call rows in the transcript are left untouched.
+The plugin rebuilds the plan from completed `todo` tool calls in this thread. A checklist typed into a message will not create a card. The screenshot uses a sample plan with four tasks.
 
-## Requirements
-
-BB 0.50 or newer with Plugin SDK 0.6.157 or newer. The thread must emit completed `todo` tool calls with `create`, `update`, `delete`, or `clear` actions, such as Pi's rpiv-todo.
+Requires BB 0.50+, Plugin SDK 0.6.157+ and an agent that emits compatible `todo` calls such as Pi’s rpiv-todo. The plugin works locally without an external service.

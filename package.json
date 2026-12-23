@@ -1,7 +1,7 @@
 {
   "name": "bb-plugin-todo-inline-plan",
-  "version": "0.1.0",
-  "description": "A live, collapsible to-do plan at the end of the thread, open by default.",
+  "version": "0.1.1",
+  "description": "Follow the active task and see how many steps are left below the chat.",
   "type": "module",
   "license": "MIT",
   "author": "Pavel Markov (https://github.com/markovpavel32)",
@@ -12,12 +12,11 @@
   },
   "keywords": [
     "bb-plugin",
-    "todo-list",
-    "task-plan",
+    "progress",
     "checklist",
-    "timeline",
-    "composer",
-    "productivity"
+    "tasks",
+    "agent",
+    "timeline"
   ],
   "engines": {
     "bb": ">=0.50",
@@ -25,9 +24,9 @@
   },
   "bb": {
     "name": "Todo Inline Plan",
-    "description": "Shows a thread's active to-do plan as a collapsible card at the end of the timeline, and removes it once every task is done.",
+    "description": "Follow the active task and see how many steps are left below the chat.",
     "branding": {
-      "icon": "ListTodo"
+      "icon": "./icon.svg"
     },
     "server": "./server.ts",
     "app": "./app.tsx",
@@ -50,7 +49,7 @@
       "tasks-and-workflows"
     ],
     "screenshots": [
-      "./screenshots/plan-card.png"
+      "./screenshots/plan.jpg"
     ]
   },
   "scripts": {
